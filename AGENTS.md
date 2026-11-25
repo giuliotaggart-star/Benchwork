@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Benchwork
+- Scenario types, validation, scoring and localStorage helpers live in `src/lib/scenario.ts`; UI only renders them, so rules stay unit-testable.
+- Pip's AI build runs through the `generateSimulation` server function (`src/lib/generate.functions.ts`), never from the browser, so the gateway key stays server-side.
+- `/play/$id` and `/protocol/$id` use `ssr: false` because scenarios come from localStorage and the 3D canvas is browser-only.
+- Lab3D keeps per-frame state in refs; one `useFrame` drives all animations from `performance.now()` and a 2.2 s timer commits world state, so timing doesn't depend on frame rate.
